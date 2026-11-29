@@ -1,0 +1,106 @@
+{
+  "paths": {
+    "/openapi/menu": {
+      "get": {
+        "operationId": "listMenu",
+        "summary": "查询点单台菜单列表（供智能体匹配菜品）",
+        "responses": {
+          "200": {
+            "description": "ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["items"],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["id", "name", "category", "price", "tag", "emoji", "description"],
+                        "properties": {
+                          "id": { "type": "string", "description": "菜品ID（下单时作为 dishId 传入）", "example": "d1a2b3c4-0001" },
+                          "name": { "type": "string", "description": "菜品名称", "example": "宫保鸡丁" },
+                          "category": { "type": "string", "description": "分类", "example": "川菜" },
+                          "price": { "type": "number", "description": "单价（元）", "example": 38 },
+                          "tag": { "type": "string", "description": "标签", "example": "招牌" },
+                          "emoji": { "type": "string", "description": "表情图标", "example": "🍗" },
+                          "description": { "type": "string", "description": "描述", "example": "经典川菜，花生与鸡丁" }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openapi/orders": {
+      "post": {
+        "operationId": "createOrder",
+        "summary": "创建订单（下单成功后自动飞书通知点单人）",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["items", "customerFeishuId"],
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "description": "菜品列表",
+                    "items": {
+                      "type": "object",
+                      "required": ["dishId", "qty"],
+                      "properties": {
+                        "dishId": { "type": "string", "description": "菜品ID（来自查询菜单的 id）", "example": "d1a2b3c4-0001" },
+                        "qty": { "type": "integer", "description": "数量", "example": 2 }
+                      }
+                    }
+                  },
+                  "customerFeishuId": { "type": "string", "description": "点单人飞书 open_id（用于发送下单成功通知）", "example": "ou_abcdef123456" },
+                  "customerName": { "type": "string", "description": "点单人姓名（可选，缺省为匿名用户）", "example": "张三" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["id", "customerName", "customerUserId", "totalAmount", "totalQuantity", "status", "items", "createdAt"],
+                  "properties": {
+                    "id": { "type": "string", "description": "订单ID", "example": "f9e8d7c6-0001" },
+                    "customerName": { "type": "string", "description": "点单人姓名", "example": "张三" },
+                    "customerUserId": { "type": "string", "description": "点单人飞书ID", "example": "ou_abcdef123456" },
+                    "totalAmount": { "type": "number", "description": "总金额（元）", "example": 76 },
+                    "totalQuantity": { "type": "integer", "description": "总数量", "example": 2 },
+                    "status": { "type": "string", "enum": ["pending", "cooking", "done"], "description": "订单状态", "example": "pending" },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "description": "订单菜品项",
+                        "example": { "dishId": "d1a2b3c4-0001", "name": "宫保鸡丁", "price": 38, "qty": 2, "status": "pending" }
+                      }
+                    },
+                    "createdAt": { "type": "string", "format": "date-time", "description": "下单时间", "example": "2026-08-27T10:00:00.000Z" },
+                    "startedAt": { "type": "string", "format": "date-time", "description": "开始制作时间（可选）", "example": "2026-08-27T10:01:00.000Z" },
+                    "doneAt": { "type": "string", "format": "date-time", "description": "完成时间（可选）", "example": "2026-08-27T10:15:00.000Z" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

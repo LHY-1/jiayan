@@ -1,0 +1,47 @@
+{
+  "id": "feishu-order-notify",
+  "pluginKey": "@official-plugins/send-feishu-message",
+  "pluginVersion": "1.0.29",
+  "name": "餐饮订单状态变更飞书通知",
+  "description": "用于餐饮下单应用的订单状态变更通知，支持下单时通知厨师和用户、开始制作时通知用户、完成制作时通知用户",
+  "icon": "",
+  "paramsSchema": {
+    "properties": {
+      "receiverIds": {
+        "type": "array",
+        "description": "接收人用户ID列表",
+        "items": {
+          "type": "string",
+          "description": "用户ID"
+        }
+      },
+      "title": {
+        "description": "消息标题",
+        "type": "string"
+      },
+      "content": {
+        "type": "string",
+        "description": "消息内容"
+      }
+    },
+    "required": [
+      "receiverIds",
+      "title",
+      "content"
+    ],
+    "type": "object"
+  },
+  "formValue": {
+    "buttons": [],
+    "content": "{{input.content}}",
+    "receiverGroupList": [],
+    "receiverUserList": "{{input.receiverIds}}",
+    "sender": "bot",
+    "title": {
+      "title": "{{input.title}}"
+    }
+  },
+  "createdAt": 1787548223300,
+  "updatedAt": 1787548223300,
+  "createdBy": 7651477733398088918
+}
