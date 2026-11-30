@@ -1,0 +1,13 @@
+# OS / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 依赖与构建产物（本项目零依赖，仅防误提交）
+node_modules/
+dist/
+*.zip
+
+# 本地预览
+*.log
