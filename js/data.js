@@ -1173,6 +1173,258 @@ window.JY_DATA = {
    "low": 0.2,
    "pack": 50.0,
    "packUnit": "g"
+  },
+  {
+   "name": "米饭",
+   "qty": 2,
+   "category": "主食",
+   "unit": "碗",
+   "low": 1,
+   "pack": 0,
+   "packUnit": ""
+  },
+  {
+   "name": "姜",
+   "qty": 12,
+   "category": "调料",
+   "unit": "片",
+   "low": 3,
+   "pack": 0,
+   "packUnit": ""
+  },
+  {
+   "name": "蒜",
+   "qty": 15,
+   "category": "调料",
+   "unit": "瓣",
+   "low": 5,
+   "pack": 0,
+   "packUnit": ""
+  },
+  {
+   "name": "葱",
+   "qty": 5,
+   "category": "调料",
+   "unit": "根",
+   "low": 2,
+   "pack": 0,
+   "packUnit": ""
+  },
+  {
+   "name": "白醋",
+   "qty": 1.0,
+   "category": "调料",
+   "unit": "瓶",
+   "low": 0.25,
+   "pack": 500.0,
+   "packUnit": "ml"
+  },
+  {
+   "name": "冰糖",
+   "qty": 1.0,
+   "category": "调料",
+   "unit": "袋",
+   "low": 0.2,
+   "pack": 300.0,
+   "packUnit": "g"
+  },
+  {
+   "name": "番茄酱",
+   "qty": 1.0,
+   "category": "调料",
+   "unit": "瓶",
+   "low": 0.2,
+   "pack": 200.0,
+   "packUnit": "g"
+  },
+  {
+   "name": "五香粉",
+   "qty": 1.0,
+   "category": "调料",
+   "unit": "瓶",
+   "low": 0.2,
+   "pack": 50.0,
+   "packUnit": "g"
+  },
+  {
+   "name": "孜然粉",
+   "qty": 1.0,
+   "category": "调料",
+   "unit": "瓶",
+   "low": 0.2,
+   "pack": 50.0,
+   "packUnit": "g"
+  },
+  {
+   "name": "辣椒粉",
+   "qty": 1.0,
+   "category": "调料",
+   "unit": "袋",
+   "low": 0.2,
+   "pack": 100.0,
+   "packUnit": "g"
+  },
+  {
+   "name": "辣椒面",
+   "qty": 1.0,
+   "category": "调料",
+   "unit": "袋",
+   "low": 0.2,
+   "pack": 100.0,
+   "packUnit": "g"
+  },
+  {
+   "name": "香叶",
+   "qty": 1.0,
+   "category": "调料",
+   "unit": "袋",
+   "low": 0.2,
+   "pack": 20.0,
+   "packUnit": "g"
+  },
+  {
+   "name": "桂皮",
+   "qty": 1.0,
+   "category": "调料",
+   "unit": "袋",
+   "low": 0.2,
+   "pack": 50.0,
+   "packUnit": "g"
+  },
+  {
+   "name": "番茄",
+   "qty": 4,
+   "category": "冷藏",
+   "unit": "个",
+   "low": 2,
+   "pack": 0,
+   "packUnit": ""
+  },
+  {
+   "name": "土豆",
+   "qty": 4,
+   "category": "冷藏",
+   "unit": "个",
+   "low": 2,
+   "pack": 0,
+   "packUnit": ""
+  },
+  {
+   "name": "青椒",
+   "qty": 3,
+   "category": "冷藏",
+   "unit": "个",
+   "low": 1,
+   "pack": 0,
+   "packUnit": ""
+  },
+  {
+   "name": "西兰花",
+   "qty": 1,
+   "category": "冷藏",
+   "unit": "颗",
+   "low": 1,
+   "pack": 0,
+   "packUnit": ""
+  },
+  {
+   "name": "胡萝卜",
+   "qty": 2,
+   "category": "冷藏",
+   "unit": "根",
+   "low": 1,
+   "pack": 0,
+   "packUnit": ""
+  },
+  {
+   "name": "黄瓜",
+   "qty": 2,
+   "category": "冷藏",
+   "unit": "根",
+   "low": 1,
+   "pack": 0,
+   "packUnit": ""
+  },
+  {
+   "name": "茄子",
+   "qty": 2,
+   "category": "冷藏",
+   "unit": "根",
+   "low": 1,
+   "pack": 0,
+   "packUnit": ""
+  },
+  {
+   "name": "豆腐",
+   "qty": 1,
+   "category": "冷藏",
+   "unit": "盒",
+   "low": 1,
+   "pack": 0,
+   "packUnit": ""
+  },
+  {
+   "name": "鸡翅",
+   "qty": 10,
+   "category": "冷冻",
+   "unit": "个",
+   "low": 2,
+   "pack": 0,
+   "packUnit": ""
+  },
+  {
+   "name": "鸡胸肉",
+   "qty": 300,
+   "category": "冷冻",
+   "unit": "g",
+   "low": 100,
+   "pack": 0,
+   "packUnit": ""
+  },
+  {
+   "name": "猪瘦肉",
+   "qty": 400,
+   "category": "冷冻",
+   "unit": "g",
+   "low": 100,
+   "pack": 0,
+   "packUnit": ""
+  },
+  {
+   "name": "猪肉馅",
+   "qty": 300,
+   "category": "冷冻",
+   "unit": "g",
+   "low": 100,
+   "pack": 0,
+   "packUnit": ""
+  },
+  {
+   "name": "五花肉",
+   "qty": 400,
+   "category": "冷冻",
+   "unit": "g",
+   "low": 100,
+   "pack": 0,
+   "packUnit": ""
+  },
+  {
+   "name": "猪里脊",
+   "qty": 300,
+   "category": "冷冻",
+   "unit": "g",
+   "low": 100,
+   "pack": 0,
+   "packUnit": ""
+  },
+  {
+   "name": "牛肉末",
+   "qty": 200,
+   "category": "冷冻",
+   "unit": "g",
+   "low": 100,
+   "pack": 0,
+   "packUnit": ""
   }
  ]
 };
