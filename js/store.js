@@ -28,11 +28,10 @@
   var DEFAULT_CATEGORIES = ['调料', '主食', '干货', '冷藏', '冷冻', '其他'];
 
   function seed() {
+    /* 首次进入不预置库存：冰箱是空的，用户自己往里记 */
     return {
-      v: 1,
-      pantry: clone(DATA.pantry).map(function (p, i) {
-        return { id: 'p' + i, name: p.name, qty: p.qty, category: p.category, unit: p.unit, low: p.low, pack: p.pack, packUnit: p.packUnit, boughtAt: null };
-      }),
+      v: 2,
+      pantry: [],
       shopping: [],
       cook: [],
       custom: [],
@@ -43,7 +42,7 @@
       recipeCats: [],
       rejected: [],
       lowAck: [],
-      seq: (DATA.pantry || []).length + 1
+      seq: 1
     };
   }
 
@@ -67,8 +66,23 @@
     return { num: num, unit: (m[2] || '').trim() };
   }
 
+  /* 旧版本首次进入会塞一份示例库存，这里一次性清掉（只清原封未动的示例数据，用户自己加的不动） */
+  function looksLikeOldSeed(pantry) {
+    var base = DATA.pantry || [];
+    if (!pantry.length || pantry.length !== base.length) return false;
+    return base.every(function (b) {
+      return pantry.some(function (p) {
+        return p && normName(p.name) === normName(b.name) && Number(p.qty) === Number(b.qty) && (p.unit || '') === (b.unit || '');
+      });
+    });
+  }
+
   function migrate(s) {
     if (!Array.isArray(s.pantry)) s.pantry = [];
+    if (s.v !== 2) {
+      if (looksLikeOldSeed(s.pantry)) s.pantry = [];
+      s.v = 2;
+    }
     if (!Array.isArray(s.shopping)) s.shopping = [];
     if (!Array.isArray(s.cook)) s.cook = [];
     if (!Array.isArray(s.custom)) s.custom = [];

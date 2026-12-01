@@ -554,7 +554,7 @@ textarea:focus { border-color: var(--brand-line); background: var(--card); }
 /* 手机端：宿主在视口顶部悬浮「返回 / 主页 / 收藏」，品牌与右上两个按钮都让到它下面。
    多留 12px，保证内容起点落在 64~76px 那条热区之下，不会被半透明按钮压住。 */
 @media (max-width: 760px) {
-  .hd { padding-top: max(20px, calc(var(--host-top-safe) + 12px)); }
+  .hd { padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
